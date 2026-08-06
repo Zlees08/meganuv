@@ -1,0 +1,228 @@
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: radial-gradient(ellipse at center, #0a0a2a 0%, #000000 100%);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Courier New', monospace;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Estrellas de fondo */
+  #stars, #stars2, #stars3 {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .game-container {
+    position: relative;
+    z-index: 1;
+  }
+
+  canvas {
+    background: transparent;
+    display: block;
+    border: 3px solid #2266ff;
+    border-radius: 8px;
+    box-shadow: 0 0 40px rgba(34, 102, 255, 0.6), inset 0 0 60px rgba(0,0,0,0.5);
+  }
+
+  /* --- Pantalla de inicio --- */
+  #startScreen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    text-align: center;
+    color: white;
+  }
+
+  #startScreen h1 {
+    font-size: 3rem;
+    color: #4da6ff;
+    text-shadow: 0 0 20px #2266ff, 0 0 40px #2266ff;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+  }
+
+  #startScreen p.subtitle {
+    color: #ff5577;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+    text-shadow: 0 0 10px #ff2255;
+  }
+
+  #startScreen input {
+    padding: 12px 20px;
+    font-size: 1.1rem;
+    font-family: 'Courier New', monospace;
+    border-radius: 6px;
+    border: 2px solid #2266ff;
+    background: #0a0a2a;
+    color: #fff;
+    text-align: center;
+    outline: none;
+    width: 280px;
+    margin-bottom: 20px;
+  }
+
+  #startScreen input::placeholder { color: #6688cc; }
+
+  #startScreen button, .overlay-screen button {
+    padding: 14px 36px;
+    font-size: 1.1rem;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    border-radius: 6px;
+    border: none;
+    background: linear-gradient(180deg, #4da6ff, #2266ff);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(34, 102, 255, 0.8);
+    transition: transform 0.15s, box-shadow 0.15s;
+    letter-spacing: 1px;
+  }
+
+  #startScreen button:hover, .overlay-screen button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 30px rgba(77, 166, 255, 1);
+  }
+
+  .instructions {
+    margin-top: 30px;
+    color: #88aadd;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  /* --- HUD --- */
+  #hud {
+    position: fixed;
+    top: 15px; left: 50%;
+    transform: translateX(-50%);
+    display: none;
+    justify-content: space-between;
+    width: 800px;
+    max-width: 95vw;
+    color: white;
+    font-size: 1.1rem;
+    z-index: 5;
+    text-shadow: 0 0 8px black;
+    padding: 0 10px;
+  }
+
+  #hud span { display: block; }
+  #livesDisplay { color: #ff5577; text-shadow: 0 0 10px #ff2255; }
+  #scoreDisplay { color: #4da6ff; }
+  #nameDisplay { color: #ffdd55; }
+
+  /* --- Barra de vida del jefe --- */
+  #bossBarContainer {
+    position: fixed;
+    top: 55px; left: 50%;
+    transform: translateX(-50%);
+    width: 500px;
+    max-width: 90vw;
+    height: 22px;
+    border: 2px solid #ff2255;
+    border-radius: 10px;
+    background: #220000;
+    display: none;
+    z-index: 5;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(255,34,85,0.7);
+  }
+  #bossBarFill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #ff2255, #ff77aa, #ff2255);
+    transition: width 0.2s ease-out;
+  }
+  #bossLabel {
+    position: fixed;
+    top: 32px; left: 50%;
+    transform: translateX(-50%);
+    color: #ff88aa;
+    font-size: 0.9rem;
+    display: none;
+    z-index: 5;
+    text-shadow: 0 0 10px #ff2255;
+    letter-spacing: 3px;
+  }
+
+  /* --- Pantallas overlay (Game Over / Victoria) --- */
+  .overlay-screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+    text-align: center;
+    background: rgba(0,0,0,0.75);
+    animation: fadeIn 0.5s ease-in;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+
+  #gameOverScreen h1 {
+    font-size: 4.5rem;
+    color: #ff2255;
+    text-shadow: 0 0 25px #ff2255, 0 0 50px #ff0033;
+    letter-spacing: 4px;
+    animation: shake 0.4s;
+  }
+
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20% { transform: translateX(-10px); }
+    40% { transform: translateX(10px); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(6px); }
+  }
+
+  #gameOverScreen p {
+    font-size: 1.5rem;
+    color: #ffaabb;
+    margin: 20px 0 30px 0;
+    text-shadow: 0 0 10px #ff2255;
+  }
+
+  #winScreen h1 {
+    font-size: 2.6rem;
+    color: #ff66aa;
+    text-shadow: 0 0 25px #ff2299, 0 0 50px #ff2299;
+    max-width: 700px;
+    line-height: 1.4;
+  }
+
+  #winScreen .bigheart {
+    font-size: 6rem;
+    animation: pulseHeart 1s infinite;
+    margin-bottom: 20px;
+  }
+
+  @keyframes pulseHeart {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+
+  #winScreen p.sub {
+    color: #ffccdd;
+    margin: 20px 0 30px 0;
+    font-size: 1.1rem;
+  }

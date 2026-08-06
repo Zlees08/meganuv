@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NUV</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<!-- PANTALLA DE INICIO -->
+<div id="startScreen">
+  <h1>NUV</h1>
+  <p class="subtitle">Derrota a los corazones... y conquista al jefe final</p>
+  <input type="text" id="playerNameInput" placeholder="Escribe tu nombre" maxlength="14" autocomplete="off">
+  <br>
+  <button id="startButton">INICIAR MISIÓN</button>
+  <br>
+  <button id="soundToggleButton" style="margin-top:14px; background:linear-gradient(180deg,#333,#111); box-shadow:0 0 10px rgba(255,255,255,0.2); font-size:0.9rem; padding:8px 20px;">🔊 Sonido: ACTIVADO</button>
+  <div class="instructions">
+    ⬅️ ➡️ ⬆️ ⬇️ Mover nave &nbsp;&nbsp;|&nbsp;&nbsp; ESPACIO: Disparar rayo de luz<br>
+    Tienes 5 vidas. ¡Buena suerte, piloto!
+  </div>
+</div>
+
+<!-- HUD -->
+<div id="hud">
+  <span id="nameDisplay">Piloto: -</span>
+  <span id="scoreDisplay">Corazones derrotados: 0</span>
+  <span id="livesDisplay">Vidas: ❤️❤️❤️❤️❤️</span>
+</div>
+<div id="bossLabel">⚠ JEFE FINAL ⚠</div>
+<div id="bossBarContainer"><div id="bossBarFill"></div></div>
+
+<div class="game-container">
+  <canvas id="gameCanvas" width="800" height="600"></canvas>
+</div>
+
+<!-- PANTALLA GAME OVER -->
+<div id="gameOverScreen" class="overlay-screen">
+  <h1>GAME OVER</h1>
+  <p>Inténtalo de nuevo</p>
+  <button id="retryButton">REINTENTAR</button>
+</div>
+
+<!-- PANTALLA DE VICTORIA -->
+<div id="winScreen" class="overlay-screen">
+  <div class="bigheart">💗</div>
+  <h1>Felicidades, acabas de ganar mi corazón</h1>
+  <p class="sub">Misión cumplida, piloto</p>
+  <button id="playAgainButton">JUGAR OTRA VEZ</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
